@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="Georgia, serif" font-size="15" fill="#2b2118">
+  <title>Double-sided incremental forming: a top tool and a bottom tool squeeze a clamped sheet from opposite sides</title>
+  <rect width="600" height="320" fill="#fbf8f1"/>
+
+  <!-- Clamps -->
+  <g fill="#94701f" stroke="#7d5e1c">
+    <rect x="30" y="134" width="70" height="18" rx="2"/>
+    <rect x="30" y="168" width="70" height="18" rx="2"/>
+    <rect x="500" y="134" width="70" height="18" rx="2"/>
+    <rect x="500" y="168" width="70" height="18" rx="2"/>
+  </g>
+
+  <!-- Sheet, partly formed into a cone (wall at 45 degrees) -->
+  <path d="M30 160 H200 L280 240 H320 L400 160 H570" fill="none" stroke="#6b5e4e" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Top tool: touches the upper surface of the left wall at (230,190) -->
+  <g fill="#3a5f8c" stroke="#24405f">
+    <rect x="228.4" y="30" width="28" height="147.6"/>
+    <circle cx="242.4" cy="177.6" r="14"/>
+  </g>
+  <!-- Bottom tool: directly opposite, on the underside -->
+  <g fill="#b0532c" stroke="#7a3519">
+    <rect x="203.6" y="202.4" width="28" height="107.6"/>
+    <circle cx="217.6" cy="202.4" r="14"/>
+  </g>
+
+  <!-- Labels -->
+  <text x="266" y="60">Top tool (forms the sheet)</text>
+  <text x="20" y="300">Bottom tool (supports it)</text>
+  <text x="440" y="150">Sheet</text>
+  <text x="30" y="124">Clamp</text>
+  <text x="500" y="124">Clamp</text>
+</svg>

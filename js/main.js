@@ -7,15 +7,15 @@
     b.pdf ? `<div class="pdf"><button type="button" class="pdf-btn" data-src="${esc(b.pdf)}" data-title="${esc(b.title || "PDF")}">View ${esc(b.title || "PDF")}</button><a class="pdf-open" href="${esc(b.pdf)}" target="_blank" rel="noopener">Open in new tab</a></div>` :
     b.list ? `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` :
     b.image ? `<figure><img loading="lazy" src="${esc(b.image)}" alt="${esc(b.alt || b.caption || alt)}">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>` :
+    b.video ? `<figure><video controls preload="metadata" playsinline${b.poster ? ` poster="${esc(b.poster)}"` : ""} src="${esc(b.video)}"></video>${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>` :
     `<p>${esc(b.text || "")}</p>`;
   const renderBlocks = (blocks = [], alt = "") => {
-    let html = "", open = false, first = true;
+    let html = "", open = false;
     blocks.forEach((b) => {
       if (b.heading) {
         if (open) html += "</div></details>";
-        const isOpen = b.open !== undefined ? b.open : first;
-        html += `<details class="acc"${isOpen ? " open" : ""}><summary>${esc(b.heading)}</summary><div class="acc-body">`;
-        open = true; first = false;
+        html += `<details class="acc"${b.open ? " open" : ""}><summary>${esc(b.heading)}</summary><div class="acc-body">`;
+        open = true;
       } else html += renderBlock(b, alt);
     });
     return html + (open ? "</div></details>" : "");
@@ -45,7 +45,7 @@
     (s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}">` : esc(s.name)) + `</a></li>`;
   const sp = $("#sponsors");
   if (sp && SPONSORS.length) {
-    sp.innerHTML = `<h2>Thank you to our sponsors</h2><div class="marquee"><ul class="track" id="track">` +
+    sp.innerHTML = `<h2>Thank you to our partners</h2><div class="marquee"><ul class="track" id="track">` +
       SPONSORS.map((s) => item(s, false)).join("") + SPONSORS.map((s) => item(s, true)).join("") + `</ul></div>`;
     const t = $("#track");
     t.style.setProperty("--dur", Math.max(10, (t.scrollWidth / 2) / SPONSOR_SPEED) + "s");
@@ -98,6 +98,23 @@
       pl.appendChild(b);
     });
     pick(0);
+  }
+
+  // Mission
+  const mis = $("#mission");
+  if (mis && typeof MISSION !== "undefined") {
+    const fig = (s) => s.image ? `<figure class="mfig"><img loading="lazy" src="${esc(s.image)}" alt="${esc(s.caption || s.title)}">${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>` : "";
+    const body = (s) =>
+      (s.text || []).map((t) => `<p>${esc(t)}</p>`).join("") +
+      (s.list ? `<ul class="mlist">${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : "") +
+      (s.link ? `<p><a class="btn" href="${esc(s.link.href)}">${esc(s.link.label)}</a></p>` : "");
+    mis.innerHTML = `<p class="mission-statement">${esc(MISSION.statement)}</p>` +
+      MISSION.sections.map((s) => `<section class="mission">` +
+        `<h2 class="sub">${esc(s.title)}</h2>` +
+        (s.image ? `<div class="msplit"><div>${body(s)}</div>${fig(s)}</div>` : body(s)) +
+        (s.cards ? `<div class="mission-grid">${s.cards.map((c) => `<div class="mcard"><h3>${esc(c.title)}</h3>` +
+          (c.list ? `<ul>${c.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : `<p>${esc(c.text || "")}</p>`) + `</div>`).join("")}</div>` : "") +
+        `</section>`).join("");
   }
 
   // Design log
