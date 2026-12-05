@@ -241,6 +241,10 @@ const PARTS = [
       { text: "Initial plan and requirements." },
       { pdf: "pdfs/PDP.pdf", title: "Preliminary Design Presentation" },
 
+      { heading: "Final Design Presentation" },
+      { text: "Detailed design and implementation plan." },
+      { pdf: "pdfs/FDP.pdf", title: "Final Design Presentation" },
+
       // { heading: "Design review" },
       // { pdf: "pdfs/design-review.pdf", title: "Design review slides" },
       // { pdf: "pdfs/test-results.pdf", title: "Test results" }
@@ -303,7 +307,7 @@ const MISSION = {
 // Each entry is a collapsible container. Inside it you can use "text" for a
 // short paragraph and/or "blocks" (same format as the parts above).
 const LOG = [
-  { title: "Form Labs Part",
+  { title: "FormLabs Part",
     blocks: [
       { heading: "Summary" },
       { text: "Attempt at achieving the fabrication of real part in industry", image: "images/FormLabsPart.png", caption: "Formlabs part" },
